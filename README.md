@@ -1,45 +1,106 @@
-# Bialystok Smart-Logistics System (TUI)
+# 🚚 Białystok Logistics System - Phase 2
 
-A professional terminal-based logistics management system developed for the **Human-Computer Interaction (HCI)** course. This application manages delivery tasks in the Bialystok region using a robust MVC architecture and high-visibility Text User Interface (TUI).
+A robust, multi-modal management system designed for logistics operations. This project explores the principles of **Human-Computer Interaction (HCI)** by providing a seamless transition between a Graphical User Interface (GUI) and a Textual User Interface (TUI), all powered by a centralized **SQLite** database.
 
-## 🚀 Key Features
+---
 
-- **Full CRUD Support**: Create, Read, Update, and Delete deliveries in real-time.
-- **Persistent Storage**: Automatic data handling using CSV files (`deliveries.csv`).
-- **Interactive TUI**: High-contrast interface with keyboard navigation and real-time feedback.
-- **Robust ID Management**: Unique identity tracking to ensure data integrity.
-- **Unit Tested**: Core logic validated with JUnit 5 to ensure reliability.
+## 🌟 Overview
 
-## 🏗️ Architecture
+This is the second phase of the Białystok Logistics System. The project evolved from a simple CSV-based file management system to a fully relational database architecture. The focus was to maintain data integrity across different interaction modes while ensuring a user-friendly experience in both terminal and windowed environments.
 
-The project follows the **Model-View-Controller (MVC)** design pattern:
+---
 
-- **Model (`Delivery`)**: Represents the data structure and business logic of a delivery task.
-- **View (`TuiView`)**: Handles the visual representation using the **Lanterna** library, focusing on UX and accessibility.
-- **Controller (`LogisticsController`)**: Acts as the brain, managing data flow and file persistence.
+## 🌟 Features
 
-## 🕹️ Controls & Navigation
+* **Dual-Mode Interface**: Seamlessly switch between a modern **Swing GUI** and a classic **Lanterna TUI** without losing state or data.
+* **Persistent Storage**: Full integration with **SQLite** using the JDBC driver for reliable data persistence.
+* **MVC Architecture**: Clean separation of concerns between Models, Views, Controllers, and Data Access Objects (DAOs).
+* **Real-time Synchronization**: Changes made in the GUI are instantly visible when switching to the TUI.
 
-The interface is fully keyboard-driven for maximum efficiency:
+---
 
-| Key | Action |
-| :--- | :--- |
-| `↑` / `↓` | Navigate through the delivery list (Highlight) |
-| `N` | Add a New Delivery (Prompts for Address and Weight) |
-| `D` | Toggle Status between **PENDING** and **DONE** |
-| `X` | Delete the currently selected delivery |
-| `Q` / `ESC`| Save all data and Quit the application |
+## 🛠️ Tech Stack
 
-## 🛠️ Technology Stack
+* **Language**: Java 17+
+* **Database**: SQLite (via JDBC)
+* **GUI Framework**: Java Swing
+* **TUI Framework**: Lanterna 3.1.1
+* **Build Tool**: Maven
 
-- **Language**: Java 17+
-- **Terminal UI**: [Lanterna](https://github.com/mabe02/lanterna)
-- **Testing**: JUnit 5
-- **Build Tool**: Maven
+---
 
-## 🧪 Running Tests
+## 🎮 Interface & Interaction (HCI Focus)
 
-To run the automated unit tests and verify the logic integrity, use the following command (or run through your IDE):
+### 🖥️ Graphical Mode (GUI)
+
+* **Tabs**: Navigate between Deliveries, Drivers, and Assignments.
+* **Toggle Status**: Quickly mark deliveries as "DONE" or "PENDING".
+* **Switching**: A dedicated button allows users to "Switch to TUI", handled via background threads to prevent application freezing.
+
+### 📟 Terminal Mode (TUI)
+
+* **[M] Mode**: Switch between Deliveries and Drivers views.
+* **[N] New**: Quick input form to add new data.
+* **[D] Toggle**: Mark the selected delivery as "DONE".
+* **[G] GUI**: Instantly close the terminal and return to Graphical Mode.
+* **[Q] Quit**: Safely exit the application.
+
+---
+
+## 📂 Project Structure
+
+```text
+src/main/java/com/logistics/
+├── controller/    # LogisticsController (Business logic orchestration)
+├── dao/           # Data Access Objects (CRUD operations via SQL)
+├── database/      # DatabaseManager (SQLite connection and initialization)
+├── model/         # Driver and Delivery models
+└── view/          # UI components (MainGui, TuiView, and custom panels)
+```
+
+---
+
+## 🚀 Getting Started
+
+### Clone the repository:
 
 ```bash
-mvn test
+git clone https://github.com/your-username/BialystokLogisticsSystem_p2.git
+```
+
+### Build with Maven:
+
+```bash
+mvn clean install
+```
+
+### Run the application:
+
+```bash
+mvn exec:java -Dexec.mainClass="com.logistics.Main"
+```
+
+---
+
+## 📝 Database Schema
+
+The system manages three main relational components in the `logistics.db` file:
+
+* **Deliveries**: Stores destination addresses, weight, and status (Pending/Done).
+* **Drivers**: Manages names and vehicle types.
+* **Assignments**: A junction table linking drivers to specific delivery tasks.
+
+---
+
+## 👤 Author
+
+**Madalena Bernardo**  
+Project developed for the Human-Computer Interaction course.
+
+Białystok, Poland (2026).
+
+---
+
+## ⚖️ License
+
+This project is licensed under the MIT License.
